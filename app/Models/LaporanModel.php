@@ -180,22 +180,15 @@ class LaporanModel
     }
 
     /**
-     * Outstanding piutang (sisa_piutang aktif) as of end of each month.
-     * Returns: [1 => total, ..., 12 => total]
+     * Cumulative piutang balance (debet - kredit) per month, based on jurnal_detail
+     * for all akun piutang (nomor_akun prefix '112'). Mirrors getLiabilitasPerMonth()
+     * so partial payments (jurnal dibuat oleh Piutang::bayar()) hanya mengurangi saldo
+     * mulai periode pembayaran, bukan bulan-bulan sebelumnya.
+     * Returns: [1 => balance, ..., 12 => balance]
      */
     public function getPiutangPerMonth(int $tahun): array
     {
-        $result = [];
-        for ($b = 1; $b <= 12; $b++) {
-            $lastDay = date('Y-m-t', mktime(0, 0, 0, $b, 1, $tahun));
-            $row = $this->db->table('piutang')
-                ->selectSum('sisa_piutang')
-                ->where('tanggal_pinjam <=', $lastDay)
-                ->where('status', 'aktif')
-                ->get()->getRow();
-            $result[$b] = (float)($row->sisa_piutang ?? 0);
-        }
-        return $result;
+        return $this->getAkunGroupBalancePerMonth($tahun, '112');
     }
 
     /**
