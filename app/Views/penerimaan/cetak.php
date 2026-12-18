@@ -51,6 +51,10 @@
         .kv-row .v { text-align: right; font-weight: 600; word-break: break-word; }
         .kv-row.amount .v { font-size: 11pt; }
 
+        .kv-block { font-size: 9.5pt; padding: 1.5px 0; }
+        .kv-block .k { color: #333; }
+        .kv-block .v { font-weight: 600; line-height: 1.4; margin-top: 1px; word-break: break-word; }
+
         .catatan { font-size: 8.5pt; text-align: center; line-height: 1.5; margin: 8px 0; }
         .doa {
             font-size: 8.5pt;
@@ -151,6 +155,10 @@ $logoPath = FCPATH . 'assets/img/logo/logo.png';
     <div class="kv-row">
         <span class="k">Petugas</span>
         <span class="v"><?= esc($data['nama_petugas'] ?? '-') ?></span>
+    </div>
+    <div class="kv-block">
+        <span class="k">Keterangan</span>
+        <div class="v"><?= nl2br(esc(trim($data['keterangan'] ?? '') ?: '-')) ?></div>
     </div>
 
     <hr class="divider">

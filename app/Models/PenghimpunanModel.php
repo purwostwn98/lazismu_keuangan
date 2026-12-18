@@ -97,7 +97,7 @@ class PenghimpunanModel extends Model
     {
         return $this->db->table('penghimpunan ph')
             ->select('ph.id, ph.jenis_zis, ph.jumlah,
-                      j.nomor_jurnal, j.tanggal, j.created_at,
+                      j.nomor_jurnal, j.tanggal, j.created_at, j.keterangan,
                       d.nama AS nama_donatur, d.kode AS kode_donatur,
                       u.nama AS nama_petugas')
             ->join('jurnal j',  'j.id = ph.jurnal_id', 'left')
