@@ -264,6 +264,12 @@
                                         Rp <?= number_format((float)$r['jumlah'], 0, ',', '.') ?>
                                     </td>
                                     <td class="text-end pe-3">
+                                        <a href="<?= base_url('penerimaan/cetak/' . $r['id']) ?>"
+                                            class="btn btn-outline-primary btn-sm"
+                                            title="Cetak Bukti Penerimaan"
+                                            target="_blank">
+                                            <i class="fa fa-print fa-xs"></i>
+                                        </a>
                                         <?php if (! $r['is_tutup']): ?>
                                             <a href="<?= base_url('penerimaan/delete/' . $r['id']) ?>"
                                                 class="btn btn-outline-danger btn-sm"

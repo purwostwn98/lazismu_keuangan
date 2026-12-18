@@ -173,7 +173,7 @@ class Penerimaan extends BaseController
             'donatur_id'      => $donaturId,
             'total_debet'     => $jumlah,
             'total_kredit'    => $jumlah,
-            'created_by'      => null,
+            'created_by'      => session('user_id'),
         ]);
         $jurnalId = $this->jurnalModel->getInsertID();
 
@@ -220,6 +220,20 @@ class Penerimaan extends BaseController
 
         return redirect()->to('penerimaan')
             ->with('success', "Penerimaan {$nomorJurnal} berhasil disimpan.");
+    }
+
+    // ── Cetak Bukti Penerimaan ────────────────────────────────
+    public function cetak(int $id)
+    {
+        $data = $this->model->getDetail($id);
+        if (empty($data)) {
+            return redirect()->to('penerimaan')->with('error', 'Data tidak ditemukan.');
+        }
+
+        return view('penerimaan/cetak', [
+            'data'  => $data,
+            'label' => PenghimpunanModel::JENIS_ZIS_LABELS[$data['jenis_zis']] ?? $data['jenis_zis'],
+        ]);
     }
 
     // ── Laporan Penghimpunan ─────────────────────────────────

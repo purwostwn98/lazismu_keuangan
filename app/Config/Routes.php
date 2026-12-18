@@ -11,6 +11,7 @@ $routes->get('penerimaan',               'Penerimaan::index');
 $routes->get('penerimaan/input',         'Penerimaan::input');
 $routes->post('penerimaan/store',        'Penerimaan::store');
 $routes->get('penerimaan/laporan',       'Penerimaan::laporan');
+$routes->get('penerimaan/cetak/(:num)',  'Penerimaan::cetak/$1');
 $routes->get('penerimaan/delete/(:num)', 'Penerimaan::delete/$1');
 
 // Penyaluran

@@ -91,6 +91,23 @@ class PenghimpunanModel extends Model
     }
 
     /**
+     * Single penerimaan record with relations needed for printing bukti penerimaan.
+     */
+    public function getDetail(int $id): array|null
+    {
+        return $this->db->table('penghimpunan ph')
+            ->select('ph.id, ph.jenis_zis, ph.jumlah,
+                      j.nomor_jurnal, j.tanggal, j.created_at,
+                      d.nama AS nama_donatur, d.kode AS kode_donatur,
+                      u.nama AS nama_petugas')
+            ->join('jurnal j',  'j.id = ph.jurnal_id', 'left')
+            ->join('donatur d', 'd.id = ph.donatur_id', 'left')
+            ->join('users u',   'u.id = j.created_by', 'left')
+            ->where('ph.id', $id)
+            ->get()->getRowArray();
+    }
+
+    /**
      * Monthly totals grouped by jenis_dana → kategori_parent → kategori_child.
      * Returns nested array:
      *   [dana_id => ['nama'=>..., 'kode'=>..., 'parents' => [
